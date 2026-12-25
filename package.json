@@ -1,0 +1,35 @@
+{
+  "name": "quixote",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,ia,web -c blue,green,magenta \"pnpm --filter @quixote/api dev\" \"pnpm ia:dev\" \"pnpm --filter @quixote/web dev\"",
+    "lint": "eslint . && prettier --check . && pnpm ia:lint",
+    "format": "prettier --write . && uv run --directory apps/ia ruff format .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test && pnpm ia:test",
+    "test:integration": "pnpm --filter @quixote/api test:integration",
+    "e2e": "pnpm --filter @quixote/web e2e",
+    "db:migrate": "pnpm --filter @quixote/api db:migrate",
+    "ia:dev": "uv run --directory apps/ia uvicorn quixote_ia.main:app --reload --port 8000",
+    "ia:lint": "uv run --directory apps/ia ruff check . && uv run --directory apps/ia ruff format --check .",
+    "ia:test": "uv run --directory apps/ia pytest -q",
+    "verificar": "bash scripts/verificar.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

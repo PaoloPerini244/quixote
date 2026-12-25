@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+!.env.example
+__pycache__/
+.venv/
+dist/
+.DS_Store
+.neon
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+.ruff_cache/
+.pytest_cache/
+
+# Claude Code (local)
+.claude/settings.local.json

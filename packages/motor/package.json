@@ -1,0 +1,45 @@
+{
+  "name": "@paoloperini/motor",
+  "version": "0.1.0",
+  "description": "Motor de reglas para apps multi-empresa sobre Postgres: bandeja de salida, condiciones, esperas, reintentos, candados, registro y simulación.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PaoloPerini244/trebol.git",
+    "directory": "packages/motor"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "kysely": ">=0.28"
+  },
+  "devDependencies": {
+    "kysely": "^0.29.10"
+  }
+}
